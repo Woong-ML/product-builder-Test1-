@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Schedule Manager</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="calendar-check" class="logo-icon"></i>
+                <span class="logo-text">Schedule++</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="daily">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Daily</span>
+                </button>
+                <button class="nav-item" data-view="weekly">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Weekly</span>
+                </button>
+                <button class="nav-item" data-view="monthly">
+                    <i data-lucide="calendar-range"></i>
+                    <span>Monthly</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>배포용 스케줄 매니저</p>
+                <small>Cloudflare Pages Ready</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="view-title">📍 Today's Schedule</h1>
+                <div class="header-actions">
+                    <input type="date" id="date-picker" class="date-input">
+                    <button id="add-btn" class="primary-btn">
+                        <i data-lucide="plus"></i>
+                        <span>일정 추가</span>
+                    </button>
+                </div>
+            </header>
+
+            <section id="schedule-list" class="schedule-grid">
+                <!-- Schedule cards will be injected here -->
+                <div class="empty-state">
+                    <i data-lucide="clipboard-list" size="48"></i>
+                    <p>등록된 일정이 없습니다.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Schedule -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>새 일정 만들기</h2>
+                <button id="close-modal" class="icon-btn"><i data-lucide="x"></i></button>
+            </div>
+            <form id="schedule-form" class="modal-form">
+                <div class="form-group">
+                    <label for="title">제목</label>
+                    <input type="text" id="title" placeholder="무엇을 해야 하나요?" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cat-select">카테고리</label>
+                        <select id="cat-select">
+                            <option value="Normal">일반</option>
+                            <option value="Work">업무</option>
+                            <option value="Personal">개인</option>
+                            <option value="Important">중요</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">상세 내용</label>
+                    <textarea id="description" rows="3" placeholder="메모를 입력하세요..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="save-btn">일정 저장하기</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
